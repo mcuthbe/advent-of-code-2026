@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "types": ["node"],
+    "module": "NodeNext",
+    "noEmit": true,
+    "allowImportingTsExtensions": true
+  }
+}
