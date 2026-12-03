@@ -4,20 +4,27 @@ import { readFileSync } from "node:fs";
 
 const filePath = "./input.txt";
 
-const instructions: string[] = readFileSync(filePath, "utf8")
-  .trimEnd()
-  .split("");
+const lines: string[] = readFileSync(filePath, "utf8").trimEnd().split(/\r?\n/);
 
-const order = "roygbv";
-let distance = 0;
-let current = "r";
-for (const instruction of instructions) {
-  var move = order.indexOf(instruction) - order.indexOf(current);
-  if (move <= 0) {
-    move += 6;
+let squares = 0;
+for (let h = 0; h < lines.length; h++) {
+  const line = lines[h];
+  const positions = line.split("");
+  for (let i = 0; i < positions.length - 1; i++) {
+    const start = positions[i];
+    if (start === "#") {
+      for (let j = i + 1; j < positions.length; j++) {
+        const second = positions[j];
+        if (second === "#") {
+          const distance = j - i;
+          const third = lines[h + distance]?.split("")[i];
+          const fourth = lines[h + distance]?.split("")[i + distance];
+          if (third === "#" && fourth === "#") {
+            squares++;
+          }
+        }
+      }
+    }
   }
-  console.log(move);
-  current = instruction;
-  distance += move;
 }
-console.log(distance);
+console.log(squares);
