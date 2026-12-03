@@ -4,24 +4,26 @@ import { readFileSync } from "node:fs";
 
 const filePath = "./input.txt";
 
-const lines: string[] = readFileSync(filePath, "utf8").trimEnd().split(/\r?\n/);
+let instructions: string[] = readFileSync(filePath, "utf8").trimEnd().split("");
 
-console.log(lines.length);
-// Define the path to the text file
+const order = "roygbv";
+let distance = 0;
+var current = "r";
 
-const seen: { [value: string]: number } = {};
-
-for (const line of lines) {
-  if (seen[line]) {
-    seen[line]++;
-  } else {
-    seen[line] = 1;
-  }
+let done = false;
+while (instructions.length) {
+  const sortedInstructions = instructions.toSorted((a, b) => {
+    const aDelta = order.indexOf(a) - order.indexOf(current);
+    const bDelta = order.indexOf(b) - order.indexOf(current);
+    let aMove = aDelta <= 0 ? aDelta + 6 : aDelta;
+    let bMove = bDelta <= 0 ? bDelta + 6 : bDelta;
+    return bMove - aMove;
+  });
+  const delta = order.indexOf(sortedInstructions[0]) - order.indexOf(current);
+  const move = delta <= 0 ? delta + 6 : delta;
+  distance += move;
+  current = sortedInstructions[0];
+  instructions = sortedInstructions.slice(1);
 }
 
-var sorted = Object.entries(seen).toSorted((a, b) => a[1] - b[1]);
-
-const result = +sorted[0][0] * +sorted[1][0] * +sorted[2][0];
-
-console.log(sorted);
-console.log(result);
+console.log(distance);
